@@ -23,12 +23,23 @@ jobs:
 
       - name: Audit Minto Cask
         run: |
-          if [ ! -f Casks/minto.rb ]; then
-            echo "Casks/minto.rb가 아직 없습니다."
-            exit 0
-          fi
+          XDG_CONFIG_HOME="$(mktemp -d "${RUNNER_TEMP}/minto-brew-config.XXXXXX")"
+          export XDG_CONFIG_HOME
 
           tap_dir="$(brew --repository)/Library/Taps/zhsks311/homebrew-minto"
           mkdir -p "$(dirname "$tap_dir")"
           ln -s "$GITHUB_WORKSPACE" "$tap_dir"
-          brew audit --cask --tap zhsks311/minto minto
+
+          casks=()
+          for cask in minto minto-preview; do
+            if [ -f "Casks/$cask.rb" ]; then
+              casks+=("zhsks311/minto/$cask")
+            fi
+          done
+          if [ "${#casks[@]}" -eq 0 ]; then
+            echo "검사할 Minto Cask가 없습니다." >&2
+            exit 1
+          fi
+
+          brew trust --cask "${casks[@]}"
+          brew audit --cask "${casks[@]}"
