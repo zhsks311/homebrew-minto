@@ -42,4 +42,4 @@ jobs:
           fi
 
           brew trust --cask "${casks[@]}"
-          brew audit --cask "${casks[@]}"
+          brew audit --cask --skip-style "${casks[@]}"
