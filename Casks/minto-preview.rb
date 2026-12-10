@@ -1,6 +1,6 @@
 cask "minto-preview" do
-  version "0.0.11-preview.1"
-  sha256 "cc1ee273376744752db22a0ac9b6e79f5da737de8e66f9292b7c4e18115a7691"
+  version "0.0.14-preview.1"
+  sha256 "a8eabd638509b3fc8adf06df140e321e07e5110feae0dc683e9f910bc6e88027"
 
   url "https://github.com/zhsks311/minto/releases/download/v#{version}/Minto.zip"
   name "Minto"
